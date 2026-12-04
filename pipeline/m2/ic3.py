@@ -1,0 +1,72 @@
+from gen import *
+from hz import ic_liver, ic_brain
+
+
+def ic_lungs(sz=260, col=(235, 130, 140)):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .46, s * .04, s * .54, s * .42), int(6 * k), fill=(220, 220, 230))
+        d.line((s * .5, s * .38, s * .36, s * .5), fill=(220, 220, 230), width=int(10 * k))
+        d.line((s * .5, s * .38, s * .64, s * .5), fill=(220, 220, 230), width=int(10 * k))
+        d.ellipse((s * .08, s * .26, s * .44, s * .96), fill=col)
+        d.ellipse((s * .56, s * .26, s * .92, s * .96), fill=col)
+    return SS(f, sz, sz)
+
+
+def ic_cup(sz=260, liq=(250, 220, 90), bubbles=False):
+    def f(d, k):
+        s = sz * k
+        d.polygon([(s * .2, s * .2), (s * .8, s * .2), (s * .72, s * .94), (s * .28, s * .94)], fill=(230, 238, 248, 230), outline=(170, 182, 200))
+        d.polygon([(s * .25, s * .5), (s * .75, s * .5), (s * .71, s * .9), (s * .29, s * .9)], fill=liq)
+        d.rounded_rectangle((s * .14, s * .1, s * .86, s * .22), int(10 * k), fill=(240, 90, 90))
+        if bubbles:
+            for x, y, r in ((.38, .6, .04), (.55, .68, .05), (.46, .78, .03), (.62, .56, .03)):
+                d.ellipse((s * (x - r), s * (y - r), s * (x + r), s * (y + r)), outline=(255, 255, 255), width=int(4 * k))
+    return SS(f, sz, sz)
+
+
+def ic_ice(sz=240):
+    def f(d, k):
+        s = sz * k
+        for x, y in ((.12, .4), (.5, .4), (.3, .1)):
+            d.rounded_rectangle((s * x, s * y, s * (x + .38), s * (y + .38)), int(16 * k), fill=(190, 225, 250), outline=(255, 255, 255), width=int(4 * k))
+    return SS(f, sz, sz)
+
+
+def ic_worm(sz=260, col=(240, 235, 220)):
+    def f(d, k):
+        s = sz * k
+        pts = [(s * (.1 + .8 * i / 30), s * (.5 + .22 * math.sin(i / 30 * 2 * math.pi * 1.5))) for i in range(31)]
+        d.line(pts, fill=col, width=int(22 * k), joint='curve')
+        d.ellipse((pts[-1][0] - 10 * k, pts[-1][1] - 10 * k, pts[-1][0] + 10 * k, pts[-1][1] + 10 * k), fill=col)
+    return SS(f, sz, sz)
+
+
+def ic_tape(sz=260):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .05, s * .38, s * .95, s * .62), int(8 * k), fill=(225, 240, 255, 170), outline=(200, 220, 240), width=int(4 * k))
+        for x in (.3, .5, .7):
+            d.ellipse((s * (x - .03), s * .47, s * (x + .03), s * .53), fill=(250, 250, 200))
+    return SS(f, sz, sz)
+
+
+def ic_cbottle(sz=260, col=(80, 140, 230), pos=False):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .36, s * .04, s * .64, s * .18), int(8 * k), fill=col)
+        d.rounded_rectangle((s * .24, s * .16, s * .76, s * .94), int(40 * k), fill=(235, 240, 248, 235), outline=(170, 182, 200), width=int(4 * k))
+        d.rounded_rectangle((s * .28, s * .5, s * .72, s * .9), int(30 * k), fill=(200, 170, 80) if pos else (240, 200, 110))
+        if pos:
+            for x, y in ((.4, .7), (.55, .62), (.5, .8), (.62, .74)):
+                d.ellipse((s * (x - .03), s * (y - .03), s * (x + .03), s * (y + .03)), fill=(120, 90, 40))
+    return SS(f, sz, sz)
+
+
+def ic_scale(sz=260, txt='140'):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .08, s * .3, s * .92, s * .92), int(30 * k), fill=(200, 210, 225))
+        d.rounded_rectangle((s * .2, s * .4, s * .8, s * .62), int(14 * k), fill=(30, 40, 55))
+        d.text((s * .5, s * .51), txt, font=font('M', int(s * .16)), fill=YEL, anchor='mm')
+    return SS(f, sz, sz)
