@@ -70,3 +70,15 @@ def ic_scale(sz=260, txt='140'):
         d.rounded_rectangle((s * .2, s * .4, s * .8, s * .62), int(14 * k), fill=(30, 40, 55))
         d.text((s * .5, s * .51), txt, font=font('M', int(s * .16)), fill=YEL, anchor='mm')
     return SS(f, sz, sz)
+
+
+def ic_rdt(sz=260, pos=False):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .3, s * .04, s * .7, s * .96), int(24 * k), fill=(245, 245, 248), outline=(170, 182, 200), width=int(4 * k))
+        d.rounded_rectangle((s * .4, s * .3, s * .6, s * .62), int(8 * k), fill=(235, 225, 230))
+        d.line((s * .42, s * .4, s * .58, s * .4), fill=(200, 40, 80), width=int(7 * k))
+        if pos:
+            d.line((s * .42, s * .52, s * .58, s * .52), fill=(200, 40, 80), width=int(7 * k))
+        d.ellipse((s * .43, s * .74, s * .57, s * .88), fill=(220, 220, 228), outline=(170, 182, 200), width=int(3 * k))
+    return SS(f, sz, sz)
