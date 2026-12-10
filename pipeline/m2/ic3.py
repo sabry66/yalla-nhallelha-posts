@@ -82,3 +82,18 @@ def ic_rdt(sz=260, pos=False):
             d.line((s * .42, s * .52, s * .58, s * .52), fill=(200, 40, 80), width=int(7 * k))
         d.ellipse((s * .43, s * .74, s * .57, s * .88), fill=(220, 220, 228), outline=(170, 182, 200), width=int(3 * k))
     return SS(f, sz, sz)
+
+
+def ic_dish(sz=260, colonies=False):
+    def f(d, k):
+        s = sz * k
+        d.ellipse((s * .04, s * .14, s * .96, s * .9), fill=(205, 215, 230, 200), outline=(170, 182, 200), width=int(5 * k))
+        d.ellipse((s * .1, s * .2, s * .9, s * .84), fill=(200, 60, 80))
+        if colonies:
+            import random
+            r = random.Random(3)
+            for _ in range(22):
+                x, y = r.uniform(.22, .78), r.uniform(.3, .74)
+                rr = r.uniform(.018, .04)
+                d.ellipse((s * (x - rr), s * (y - rr), s * (x + rr), s * (y + rr)), fill=(245, 225, 160))
+    return SS(f, sz, sz)
