@@ -97,3 +97,24 @@ def ic_dish(sz=260, colonies=False):
                 rr = r.uniform(.018, .04)
                 d.ellipse((s * (x - rr), s * (y - rr), s * (x + rr), s * (y + rr)), fill=(245, 225, 160))
     return SS(f, sz, sz)
+
+
+def ic_radish(sz=260):
+    def f(d, k):
+        s = sz * k
+        for dx in (-.12, 0, .12):
+            d.ellipse((s * (.42 + dx), s * .04, s * (.58 + dx), s * .4), fill=(60, 170, 80))
+        d.ellipse((s * .22, s * .3, s * .78, s * .86), fill=(220, 50, 90))
+        d.polygon([(s * .46, s * .82), (s * .54, s * .82), (s * .5, s * .98)], fill=(240, 220, 230))
+    return SS(f, sz, sz)
+
+
+def ic_steak(sz=260):
+    def f(d, k):
+        s = sz * k
+        d.ellipse((s * .06, s * .2, s * .94, s * .82), fill=(150, 45, 40))
+        d.ellipse((s * .14, s * .28, s * .86, s * .74), fill=(185, 60, 55))
+        d.arc((s * .2, s * .32, s * .8, s * .7), 200, 330, fill=(245, 225, 215), width=int(10 * k))
+        for x in (.32, .5, .68):
+            d.line((s * (x - .08), s * .36, s * (x + .08), s * .66), fill=(110, 35, 30), width=int(8 * k))
+    return SS(f, sz, sz)
