@@ -118,3 +118,36 @@ def ic_steak(sz=260):
         for x in (.32, .5, .68):
             d.line((s * (x - .08), s * .36, s * (x + .08), s * .66), fill=(110, 35, 30), width=int(8 * k))
     return SS(f, sz, sz)
+
+
+def ic_oxi(sz=260, val='99'):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .3, s * .02, s * .7, s * .4), int(30 * k), fill=(240, 205, 180))
+        d.rounded_rectangle((s * .12, s * .3, s * .88, s * .92), int(40 * k), fill=(230, 236, 245), outline=(170, 182, 200), width=int(4 * k))
+        d.rounded_rectangle((s * .22, s * .44, s * .78, s * .8), int(16 * k), fill=(20, 30, 45))
+        d.text((s * .5, s * .62), val, font=font('M', int(s * .24)), fill=(90, 230, 160), anchor='mm')
+    return SS(f, sz, sz)
+
+
+def ic_heater(sz=260):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .14, s * .1, s * .86, s * .9), int(24 * k), fill=(200, 205, 215), outline=(150, 160, 175), width=int(4 * k))
+        d.rounded_rectangle((s * .24, s * .2, s * .76, s * .62), int(14 * k), fill=(60, 30, 30))
+        for x in (.36, .5, .64):
+            d.polygon([(s * (x - .06), s * .58), (s * x, s * .3), (s * (x + .06), s * .58)], fill=(255, 140, 50))
+            d.polygon([(s * (x - .03), s * .58), (s * x, s * .42), (s * (x + .03), s * .58)], fill=(255, 220, 90))
+        d.ellipse((s * .44, s * .7, s * .56, s * .82), fill=(120, 130, 145))
+    return SS(f, sz, sz)
+
+
+def ic_window(sz=260):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .1, s * .08, s * .9, s * .92), int(14 * k), fill=(120, 90, 60))
+        d.rectangle((s * .18, s * .16, s * .82, s * .84), fill=(150, 200, 235))
+        d.line((s * .5, s * .16, s * .5, s * .84), fill=(120, 90, 60), width=int(12 * k))
+        d.line((s * .18, s * .5, s * .82, s * .5), fill=(120, 90, 60), width=int(12 * k))
+        d.rounded_rectangle((s * .4, s * .44, s * .6, s * .56), int(6 * k), fill=(220, 60, 70))
+    return SS(f, sz, sz)
