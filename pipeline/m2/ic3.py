@@ -151,3 +151,14 @@ def ic_window(sz=260):
         d.line((s * .18, s * .5, s * .82, s * .5), fill=(120, 90, 60), width=int(12 * k))
         d.rounded_rectangle((s * .4, s * .44, s * .6, s * .56), int(6 * k), fill=(220, 60, 70))
     return SS(f, sz, sz)
+
+
+def ic_strip(sz=260):
+    cols = [(240, 230, 120), (120, 200, 120), (230, 170, 80), (200, 120, 160), (150, 200, 230), (240, 200, 150)]
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .4, s * .02, s * .6, s * .98), int(8 * k), fill=(245, 245, 248), outline=(170, 182, 200), width=int(3 * k))
+        for i, c in enumerate(cols):
+            y = .1 + i * .13
+            d.rectangle((s * .43, s * y, s * .57, s * (y + .09)), fill=c)
+    return SS(f, sz, sz)
