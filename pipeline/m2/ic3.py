@@ -162,3 +162,25 @@ def ic_strip(sz=260):
             y = .1 + i * .13
             d.rectangle((s * .43, s * y, s * .57, s * (y + .09)), fill=c)
     return SS(f, sz, sz)
+
+
+def ic_sedcup(sz=260):
+    def f(d, k):
+        s = sz * k
+        d.polygon([(s * .2, s * .2), (s * .8, s * .2), (s * .72, s * .94), (s * .28, s * .94)], fill=(230, 238, 248, 230), outline=(170, 182, 200))
+        d.polygon([(s * .25, s * .45), (s * .75, s * .45), (s * .71, s * .9), (s * .29, s * .9)], fill=(250, 220, 110))
+        d.polygon([(s * .28, s * .76), (s * .72, s * .76), (s * .71, s * .9), (s * .29, s * .9)], fill=(235, 130, 120))
+        d.rounded_rectangle((s * .14, s * .1, s * .86, s * .22), int(10 * k), fill=(240, 90, 90))
+    return SS(f, sz, sz)
+
+
+def ic_fridge(sz=260):
+    def f(d, k):
+        s = sz * k
+        d.rounded_rectangle((s * .22, s * .04, s * .78, s * .96), int(24 * k), fill=(225, 235, 245), outline=(160, 175, 195), width=int(4 * k))
+        d.line((s * .22, s * .4, s * .78, s * .4), fill=(160, 175, 195), width=int(5 * k))
+        d.rounded_rectangle((s * .66, s * .14, s * .71, s * .32), int(4 * k), fill=(140, 150, 165))
+        d.rounded_rectangle((s * .66, s * .48, s * .71, s * .7), int(4 * k), fill=(140, 150, 165))
+        for x, y in ((.4, .22), (.5, .28)):
+            d.text((s * x, s * y), '*', font=font('M', int(s * .14)), fill=(120, 190, 240), anchor='mm')
+    return SS(f, sz, sz)
