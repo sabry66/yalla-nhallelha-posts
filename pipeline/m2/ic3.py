@@ -184,3 +184,15 @@ def ic_fridge(sz=260):
         for x, y in ((.4, .22), (.5, .28)):
             d.text((s * x, s * y), '*', font=font('M', int(s * .14)), fill=(120, 190, 240), anchor='mm')
     return SS(f, sz, sz)
+
+
+def resplit(segs, chunks):
+    """chunks: list of (start_word_index, text). Rebuild segments from global word indices."""
+    W = [w for s in segs for w in s['w']]
+    starts = [c[0] for c in chunks] + [len(W)]
+    out, tx = [], []
+    for i, (a, t) in enumerate(chunks):
+        ww = W[a:starts[i + 1]]
+        out.append({'s': ww[0][0], 'e': ww[-1][1], 'w': ww, 't': ' '.join(x[2].strip() for x in ww)})
+        tx.append(t)
+    return out, tx
